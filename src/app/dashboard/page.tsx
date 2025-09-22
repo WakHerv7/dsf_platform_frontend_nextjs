@@ -4,6 +4,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "../../components/ui/Button";
 import { ProtectedRoute } from "../../components/auth/ProtectedRoute";
+import { FinancialOverview } from "../../components/dashboard/FinancialOverview";
 import { BusinessService } from "../../services/businessService";
 import { BalanceSheetService } from "../../services/balanceSheetService";
 import { DSFReportService } from "../../services/dsfReportService";
@@ -355,6 +356,9 @@ function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Financial Overview with Charts */}
+      <FinancialOverview />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Quick Actions */}

@@ -15,10 +15,12 @@ import {
   XMarkIcon,
   UserCircleIcon,
   ArrowRightOnRectangleIcon,
+  BellIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
+import { NotificationCenter } from "../notifications/NotificationCenter";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -26,6 +28,13 @@ interface DashboardLayoutProps {
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon },
+  { name: "Businesses", href: "/businesses", icon: UserCircleIcon },
+  {
+    name: "Financial Statements",
+    href: "/financial-statements",
+    icon: DocumentTextIcon,
+  },
+  { name: "Tax Calculations", href: "/tax-calculations", icon: ChartBarIcon },
   { name: "Balance Sheets", href: "/balance-sheets", icon: DocumentTextIcon },
   { name: "Reports", href: "/reports", icon: ChartBarIcon },
   { name: "Files", href: "/files", icon: FolderIcon },
@@ -34,6 +43,7 @@ const navigation = [
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notificationOpen, setNotificationOpen] = useState(false);
   const dispatch = useDispatch();
   const pathname = usePathname();
 
@@ -132,10 +142,16 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
             <div className="flex items-center space-x-4">
               {/* Notifications */}
-              <button className="p-2 text-gray-400 hover:text-gray-500">
-                <span className="sr-only">Notifications</span>
-                <div className="w-2 h-2 bg-red-500 rounded-full absolute top-2 right-2"></div>
-              </button>
+              <div className="relative">
+                <button
+                  onClick={() => setNotificationOpen(true)}
+                  className="p-2 text-gray-400 hover:text-gray-500 relative"
+                >
+                  <span className="sr-only">Notifications</span>
+                  <BellIcon className="w-6 h-6" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></div>
+                </button>
+              </div>
 
               {/* User menu */}
               <div className="flex items-center space-x-2">
@@ -157,6 +173,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </main>
       </div>
+
+      {/* Notification Center */}
+      <NotificationCenter
+        isOpen={notificationOpen}
+        onClose={() => setNotificationOpen(false)}
+      />
     </div>
   );
 }
